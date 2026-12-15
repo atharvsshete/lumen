@@ -43,9 +43,11 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches List
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/atharvsshete/signal-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-*The auto-generated patch list will appear here once the first GitHub Actions release is published.*
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Signal**](PATCHES.md#signal-orgthoughtcrimesecuresms) | 1 | — | [`org.thoughtcrime.securesms`](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms) |
 <!-- PATCHES_END -->
 
 ## 🛠️ Building Locally
