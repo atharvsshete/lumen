@@ -18,11 +18,6 @@ private const val DEFAULT_ELEVATED_SURFACE_COLOR = "#080808"
 private const val DEFAULT_CONTAINER_SURFACE_COLOR = "#0C0C0E"
 private const val DEFAULT_CARD_SURFACE_COLOR = "#121214"
 
-private const val SURFACE_3_HEX = "#101013"
-private const val SURFACE_5_HEX = "#161619"
-private const val DIALOG_SECONDARY_HEX = "#18181B"
-private const val SURFACE_VARIANT_32_NO_ALPHA_HEX = "#1F1F23"
-
 @Suppress("unused")
 val pureBlackThemePatch = patch(
     name = "Pure Black dark mode",
@@ -82,14 +77,18 @@ val pureBlackThemePatch = patch(
         val containerRgb = normalizeHexRgb(containerSurfaceColorOption.value ?: DEFAULT_CONTAINER_SURFACE_COLOR)
         val cardRgb = normalizeHexRgb(cardSurfaceColorOption.value ?: DEFAULT_CARD_SURFACE_COLOR)
 
-        val surface3Rgb = normalizeHexRgb(SURFACE_3_HEX)
-        val surface5Rgb = normalizeHexRgb(SURFACE_5_HEX)
-        val dialogSecondaryRgb = normalizeHexRgb(DIALOG_SECONDARY_HEX)
-        val surfaceVariant32Rgb = normalizeHexRgb(SURFACE_VARIANT_32_NO_ALPHA_HEX)
+        // Derive intermediate and high-elevation tones from the selected options so every
+        // surface tier stays visually consistent with user-chosen colors.
+        val surface3Rgb = blendRgb(containerRgb, cardRgb, 0.5f)
+        val surface5Rgb = liftRgb(cardRgb, 4)
+        val dialogSecondaryRgb = liftRgb(cardRgb, 6)
+        val surfaceVariant32Rgb = liftRgb(cardRgb, 13)
 
         // 1. Patch Signal's base Material 3 dark color tokens (defined in res/values/colors.xml).
         //    values-night/material3_colors.xml aliases signal_colorBackground, signal_colorSurface,
         //    and signal_colorSurface1..5 directly to these signal_dark_* tokens.
+        //    Also override Material Components' m3_sys_color_dark_* surface tokens so Material 3
+        //    XML dialogs, sheets, and cards do not fall back to default purple-grey surfaces.
         val baseDarkColors = linkedMapOf(
             "signal_dark_colorBackground" to "#FF$backgroundRgb",
             "signal_dark_colorSurface" to "#FF$backgroundRgb",
@@ -104,6 +103,16 @@ val pureBlackThemePatch = patch(
             "signal_dark_colorSurface_87" to "#DE$backgroundRgb",
             "signal_dark_colorSurface5_80" to "#CC$surface5Rgb",
             "signal_dark_colorSurfaceVariant_92" to "#EB$cardRgb",
+            "m3_sys_color_dark_background" to "#FF$backgroundRgb",
+            "m3_sys_color_dark_surface" to "#FF$backgroundRgb",
+            "m3_sys_color_dark_surface_dim" to "#FF$backgroundRgb",
+            "m3_sys_color_dark_surface_bright" to "#FF$surface5Rgb",
+            "m3_sys_color_dark_surface_container_lowest" to "#FF$backgroundRgb",
+            "m3_sys_color_dark_surface_container_low" to "#FF$elevatedRgb",
+            "m3_sys_color_dark_surface_container" to "#FF$containerRgb",
+            "m3_sys_color_dark_surface_container_high" to "#FF$surface3Rgb",
+            "m3_sys_color_dark_surface_container_highest" to "#FF$cardRgb",
+            "m3_sys_color_dark_surface_variant" to "#FF$cardRgb",
         )
 
         resourceXml("res/values/colors.xml", copy = false).use { colors ->
@@ -131,6 +140,10 @@ val pureBlackThemePatch = patch(
             "shared_contact_details_titlebar" to "#FF$backgroundRgb",
             "shared_contact_item_button_color" to "#FF$cardRgb",
             "reactions_screen_dark_shade_color" to "#D9$backgroundRgb",
+            "media_overview_toolbar_secondary_background" to "#FF$containerRgb",
+            "conversation_item_recv_bubble_color_wallpaper" to "#FF$cardRgb",
+            "wallpaper_bubble_color" to "#F5$backgroundRgb",
+            "reminder_background" to "#FF$cardRgb",
         )
 
         resourceXml("res/values-night/colors.xml", copy = false).use { colors ->
@@ -151,6 +164,7 @@ val pureBlackThemePatch = patch(
             SIGNAL_DARK_SURFACE_4_ARGB to parseOpaqueArgb(cardRgb),
             SIGNAL_DARK_SURFACE_5_ARGB to parseOpaqueArgb(surface5Rgb),
             SIGNAL_DARK_SURFACE_VARIANT_ARGB to parseOpaqueArgb(cardRgb),
+            SIGNAL_DARK_NEUTRAL_ARGB to parseOpaqueArgb(backgroundRgb),
         )
 
         val inlinedMatch = SignalComposeThemeInlinedFingerprint.matchOrNull()
@@ -160,26 +174,31 @@ val pureBlackThemePatch = patch(
             null
         }
 
-        when {
+        val replaced = when {
             inlinedMatch != null -> {
                 val packedReplacements = argbReplacements.entries.associate { (from, to) ->
                     from.toComposePackedColor() to to.toComposePackedColor()
                 }
-                val replaced = inlinedMatch.method.replaceWideLiterals(packedReplacements)
-                logger.info("Patched $replaced inlined Compose dark theme color tokens in ${inlinedMatch.classDef.type}.")
+                inlinedMatch.method.replaceWideLiterals(packedReplacements).also { count ->
+                    logger.info("Patched $count inlined Compose dark theme color tokens in ${inlinedMatch.classDef.type}.")
+                }
             }
 
             uninlinedMatch != null -> {
-                val replaced = uninlinedMatch.method.replaceWideLiterals(argbReplacements)
-                logger.info("Patched $replaced Compose dark theme color tokens in ${uninlinedMatch.classDef.type}.")
+                uninlinedMatch.method.replaceWideLiterals(argbReplacements).also { count ->
+                    logger.info("Patched $count Compose dark theme color tokens in ${uninlinedMatch.classDef.type}.")
+                }
             }
 
             else -> {
-                logger.warning(
-                    "Could not match SignalThemeKt.<clinit>(); XML dark theme colors were patched, " +
-                        "but Compose dark color tokens were left unchanged."
+                throw PatchException(
+                    "Could not match SignalThemeKt.<clinit>(); aborting to avoid inconsistent XML-only dark theme."
                 )
             }
+        }
+
+        if (replaced == 0) {
+            throw PatchException("Matched SignalThemeKt.<clinit>() but replaced 0 Compose dark theme color tokens.")
         }
     }
 }
@@ -219,3 +238,32 @@ private fun normalizeHexRgb(raw: String): String {
 
 private fun parseOpaqueArgb(rgb: String): Long =
     0xFF000000L or rgb.toLong(16)
+
+private fun blendRgb(firstRgb: String, secondRgb: String, fraction: Float): String {
+    val c1 = firstRgb.toInt(16)
+    val c2 = secondRgb.toInt(16)
+    val r = (((c1 shr 16) and 0xFF) * (1f - fraction) + ((c2 shr 16) and 0xFF) * fraction).toInt().coerceIn(0, 255)
+    val g = (((c1 shr 8) and 0xFF) * (1f - fraction) + ((c2 shr 8) and 0xFF) * fraction).toInt().coerceIn(0, 255)
+    val b = ((c1 and 0xFF) * (1f - fraction) + (c2 and 0xFF) * fraction).toInt().coerceIn(0, 255)
+    return formatRgb(r, g, b)
+}
+
+private fun liftRgb(rgb: String, delta: Int): String {
+    val c = rgb.toInt(16)
+    val r = (((c shr 16) and 0xFF) + delta).coerceIn(0, 255)
+    val g = (((c shr 8) and 0xFF) + delta).coerceIn(0, 255)
+    val b = ((c and 0xFF) + delta).coerceIn(0, 255)
+    return formatRgb(r, g, b)
+}
+
+private fun formatRgb(r: Int, g: Int, b: Int): String {
+    val hex = "0123456789ABCDEF"
+    return buildString(6) {
+        append(hex[(r ushr 4) and 0xF])
+        append(hex[r and 0xF])
+        append(hex[(g ushr 4) and 0xF])
+        append(hex[g and 0xF])
+        append(hex[(b ushr 4) and 0xF])
+        append(hex[b and 0xF])
+    }
+}
