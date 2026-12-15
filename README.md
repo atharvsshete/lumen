@@ -50,25 +50,47 @@ Click the button below, or manually add this repository URL as a patch source in
 | 1 | [**Signal**](PATCHES.md#signal-orgthoughtcrimesecuresms) | 1 | — | [`org.thoughtcrime.securesms`](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms) |
 <!-- PATCHES_END -->
 
-## 🛠️ Building Locally
+## 🛠️ Build the patch bundle locally
 
-Requires **JDK 21**.
-
-```bash
-./gradlew :patches:buildAndroid
-```
-
-The compiled `.mpp` patch bundle is written to:
-
-```text
-patches/build/libs/patches-<version>.mpp
-```
-
-You can also regenerate `patches-list.json` locally with:
+Install **JDK 21** and run the Gradle wrapper from the repository root. Set
+`version` to the bundle version you want to build.
 
 ```bash
-./gradlew :patches:generatePatchesList
+version=1.0.0
+./gradlew -Pversion="$version" :patches:buildAndroid
 ```
+
+The Android bundle is written to `patches/build/libs/patches-<version>.mpp`.
+You can import it directly in Morphe Manager under **Sources → + → Local**.
+
+## 📦 Publish a GitHub release manually
+
+Build from the clean `main` commit you intend to tag. Set `version` to a new
+release version, run the build above, and authenticate the GitHub CLI with
+`gh auth login` if needed. Then tag the source and upload the matching bundle.
+
+```bash
+git tag "v$version"
+git push origin "refs/tags/v$version"
+gh release create "v$version" "patches/build/libs/patches-$version.mpp" \
+  --verify-tag --title "v$version" --generate-notes
+```
+
+After the asset is available, update [patches-bundle.json](patches-bundle.json)
+on `main` so Morphe Manager can discover the release. Set `version`,
+`created_at` (the release timestamp in UTC), and `description` (the release
+notes). Set `download_url` to
+`https://github.com/atharvsshete/signal-patches/releases/download/v<version>/patches-<version>.mpp`.
+Leave `signature_download_url` empty for an unsigned bundle.
+
+Regenerate the patch list and documentation for the same version.
+
+```bash
+./gradlew -Pversion="$version" :patches:generatePatchesList
+python3 .github/scripts/generate_patches_readme.py atharvsshete/signal-patches main
+```
+
+Commit and push the updated metadata and documentation to `main`.
 
 ## 📜 License & Attribution
 
