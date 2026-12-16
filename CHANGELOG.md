@@ -2,7 +2,7 @@
 
 ### ✨ Changes
 
-* Rebrand patch bundle and repository to **Lumen** () for multi-app Morphe patches ([c266425](https://github.com/atharvsshete/lumen/commit/c2664251471656d305307889ab1aa8717bd04042))
+* Rebrand patch bundle and repository to **Lumen** (`atharvsshete/lumen`) for multi-app Morphe patches ([c266425](https://github.com/atharvsshete/lumen/commit/c2664251471656d305307889ab1aa8717bd04042))
 
 ## 1.0.1 (2026-12-15)
 
