@@ -1,3 +1,9 @@
+## 1.0.3 (2026-12-16)
+
+### ✨ Changes
+
+* Pin Signal Android target version to **8.38.5** ([0276a16](https://github.com/atharvsshete/lumen/commit/0276a1677a80b81643714ef46b5332aae60b0aa5))
+
 ## 1.0.2 (2026-12-16)
 
 ### ✨ Changes
