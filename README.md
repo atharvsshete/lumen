@@ -63,7 +63,15 @@ version=1.0.0
 The Android bundle is written to `patches/build/libs/patches-<version>.mpp`.
 You can import it directly in Morphe Manager under **Sources → + → Local**.
 
-## 📦 Publish a GitHub release manually
+## 📦 Publish a GitHub release
+
+The **Update Signal patch bundle** workflow checks Signal Android's latest stable
+release daily at 08:47 IST. When the target advances, it builds a new Lumen patch
+release, publishes it on GitHub, and updates the Morphe Manager bundle link and
+patch list. Previous bundles remain available in GitHub Releases. Use **Run
+workflow** on the Actions tab to check immediately.
+
+### Manual release
 
 Build from the clean `main` commit you intend to tag. Set `version` to a new
 release version, run the build above, and authenticate the GitHub CLI with
