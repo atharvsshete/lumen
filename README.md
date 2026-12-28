@@ -13,7 +13,7 @@ Unofficial third-party Android app patches built for use with [Morphe](https://g
 
 ## ✨ Included Patches
 
-Currently includes a **Pure Black (`#000000`) OLED dark mode** patch for **Signal Android** (`org.thoughtcrime.securesms`), with a modular layout ready for additional apps and patches.
+Lumen provides patches for **Signal Android** (`org.thoughtcrime.securesms`).
 
 ### Pure Black dark mode
 
@@ -29,6 +29,28 @@ Replaces Signal Android's default dark gray (`#1B1C1F`) surfaces with a true OLE
 | Surface 5 (`signal_dark_colorSurface5`, Compose `colorSurface5`) | `#31343E` | `#161619` |
 
 All primary surface colors are exposed as configurable patch options in Morphe Manager.
+
+### Save view-once media
+
+Enable **Save view-once media** in Morphe Manager before patching Signal. On
+Android 10 or later, opening a received view-once photo or video automatically
+saves a copy. Photos go to `Pictures/Signal`, and videos go to `Movies/Signal`.
+Signal still marks the message as viewed.
+
+### Double-tap to like
+
+Double-tap a received message to react with 👍. Set **Double-tap emoji** in
+Morphe Manager before patching to use a different emoji. Double-tapping your
+own message still opens Signal's edit flow.
+
+### Export a chat with media
+
+Open the conversation menu, choose **Export (Labs)**, then select **Export with
+media**. Signal creates a ZIP for that conversation with a readable `chat.txt`
+transcript and a `media` folder containing the attachments available on the
+device. The transcript includes quoted replies, reactions, and edited-message
+labels alongside the messages. Extract the ZIP to open the attached photos,
+videos, voice notes, and files. The export is readable outside Signal.
 
 ## 📲 How to Use
 
@@ -52,7 +74,8 @@ Click the button below, or manually add this repository URL as a patch source in
 
 ## 🛠️ Build the patch bundle locally
 
-Install **JDK 21** and run the Gradle wrapper from the repository root. Set
+Install **JDK 21** and **Android SDK Platform 36**, and set `ANDROID_HOME` to
+your Android SDK directory. Run the Gradle wrapper from the repository root. Set
 `version` to the bundle version you want to build.
 
 ```bash
