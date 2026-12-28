@@ -1,3 +1,9 @@
+## 1.0.6 (2026-12-28)
+
+Double-tap to like now reacts with your chosen emoji on eligible sent and received messages. To edit a sent message, press and hold it and choose **Edit**.
+
+Targets Signal Android **8.39.5**.
+
 ## 1.0.5 (2026-12-28)
 
 Targets Signal Android 8.39.5.
