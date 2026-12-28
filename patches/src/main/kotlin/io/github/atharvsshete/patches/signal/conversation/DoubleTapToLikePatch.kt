@@ -1,12 +1,12 @@
 package io.github.atharvsshete.patches.signal.conversation
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
-import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import io.github.atharvsshete.patches.signal.shared.Constants.COMPATIBILITY_SIGNAL
 
@@ -21,7 +21,7 @@ private val SINGLE_EMOJI = Regex("""(?=.*[\p{So}\u20E3‼⁉〰〽])\X""")
 @Suppress("unused")
 val doubleTapToLikePatch = patch(
     name = "Double-tap to like",
-    description = "Reacts with your chosen emoji when you double-tap an eligible incoming message. Defaults to 👍.",
+    description = "Reacts with your chosen emoji when you double-tap an eligible message. Defaults to 👍.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_SIGNAL)
@@ -30,7 +30,7 @@ val doubleTapToLikePatch = patch(
         key = "emoji",
         default = DEFAULT_EMOJI,
         title = "Double-tap emoji",
-        description = "Enter one emoji to send when you double-tap a received message.",
+        description = "Enter one emoji to send when you double-tap a message.",
         required = true,
         validator = { value -> value != null && value.length <= 64 && SINGLE_EMOJI.matches(value) },
     )
@@ -41,8 +41,7 @@ val doubleTapToLikePatch = patch(
         val doubleTap = listener.methods.singleOrNull {
             it.name == "onItemDoubleClick" && it.parameterTypes == listOf(ITEM) && it.returnType == "V"
         } ?: throw PatchException("Could not find Signal's double-tap handler.")
-        val firstInstruction = doubleTap.implementation?.takeIf { it.registerCount in 4..16 }
-            ?.instructions?.firstOrNull()
+        val implementation = doubleTap.implementation?.takeIf { it.registerCount in 4..16 }
             ?: throw PatchException("Signal's double-tap handler does not have the expected registers.")
 
         val fragment = classDefByOrNull(FRAGMENT)
@@ -112,14 +111,12 @@ val doubleTapToLikePatch = patch(
         val getViewModel = "access\$getViewModel"
         // Escape every UTF-16 code unit so the custom emoji is always a valid smali literal.
         val emojiLiteral = (emoji.value ?: DEFAULT_EMOJI).map { "\\u%04x".format(it.code) }.joinToString("")
+        doubleTap.removeInstructions(0, implementation.instructions.size)
         doubleTap.addInstructions(
             0,
             """
             invoke-virtual {p1}, $ITEM->getMessageRecord()$MESSAGE_RECORD
             move-result-object v0
-            invoke-virtual {v0}, $MESSAGE_RECORD->isOutgoing()Z
-            move-result v1
-            if-nez v1, :edit
 
             iget-object v1, p0, $CLICK_LISTENER->$outerField:$FRAGMENT
             invoke-static {v1}, $FRAGMENT->$getViewModel($FRAGMENT)$VIEW_MODEL
@@ -134,8 +131,7 @@ val doubleTapToLikePatch = patch(
 
             :done
             return-void
-            """,
-            ExternalLabel("edit", firstInstruction)
+            """
         )
     }
 }

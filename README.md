@@ -39,9 +39,9 @@ Signal still marks the message as viewed.
 
 ### Double-tap to like
 
-Double-tap a received message to react with 👍. Set **Double-tap emoji** in
-Morphe Manager before patching to use a different emoji. Double-tapping your
-own message still opens Signal's edit flow.
+Double-tap a sent or received message to react with 👍. Set **Double-tap
+emoji** in Morphe Manager before patching to use a different emoji. To edit
+one of your messages, press and hold it and choose **Edit**.
 
 ### Export a chat with media
 
