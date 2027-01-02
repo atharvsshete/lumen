@@ -1,3 +1,14 @@
+## 1.0.7 (2027-01-02)
+
+Lumen adds four optional patches for Signal Android **8.39.5**:
+
+- **Anti-delete messages** keeps eligible incoming messages and their attachments on your device after a remote deletion. Disappearing messages, view-once media, and Stories are excluded.
+- **Deleted message indicator** labels retained messages beside the timestamp and enables Anti-delete messages automatically.
+- **Hide donation prompts** hides donation and gift campaigns in the chat list.
+- **Hide stories tab** hides Stories from the bottom navigation.
+
+The four patches are adapted from [Yosarso Patches](https://codeberg.org/yosarso/yosarso-patches) under GPL-3.0.
+
 ## 1.0.6 (2026-12-28)
 
 Double-tap to like now reacts with your chosen emoji on eligible sent and received messages. To edit a sent message, press and hold it and choose **Edit**.

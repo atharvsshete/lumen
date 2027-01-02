@@ -1,7 +1,61 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "patches": [
+    {
+      "name": "Anti-delete messages",
+      "description": "Keep received chat messages and attachments when someone deletes them for everyone.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thoughtcrime.securesms",
+          "name": "Signal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3A76F0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.39.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Deleted message indicator",
+      "description": "Show a deleted label beside the timestamp of messages kept after a remote delete.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thoughtcrime.securesms",
+          "name": "Signal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3A76F0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.39.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Double-tap to like",
       "description": "Reacts with your chosen emoji when you double-tap an eligible message. Defaults to 👍.",
@@ -42,6 +96,60 @@
     {
       "name": "Export a chat with media",
       "description": "Enables Signal's per-chat ZIP export and adds reactions and edited-message labels to the transcript.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thoughtcrime.securesms",
+          "name": "Signal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3A76F0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.39.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide donation prompts",
+      "description": "Hide donation and gift campaigns in the chat list.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thoughtcrime.securesms",
+          "name": "Signal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3A76F0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.39.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide stories tab",
+      "description": "Hide Stories in the bottom navigation bar.",
       "default": false,
       "category": null,
       "compatiblePackages": [
