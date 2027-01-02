@@ -65,7 +65,7 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches List
 
 <!-- PATCHES_START -->
-> **[v1.0.8](https://github.com/atharvsshete/lumen/releases/tag/v1.0.8)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.9](https://github.com/atharvsshete/lumen/releases/tag/v1.0.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
