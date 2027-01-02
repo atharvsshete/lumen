@@ -65,11 +65,11 @@ Click the button below, or manually add this repository URL as a patch source in
 ## 🩹 Patches List
 
 <!-- PATCHES_START -->
-> **[v1.0.9](https://github.com/atharvsshete/lumen/releases/tag/v1.0.9)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**12 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.10](https://github.com/atharvsshete/lumen/releases/tag/v1.0.10)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**14 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Signal**](PATCHES.md#signal-orgthoughtcrimesecuresms) | 12 | `8.39.5` | [`org.thoughtcrime.securesms`](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms) |
+| 1 | [**Signal**](PATCHES.md#signal-orgthoughtcrimesecuresms) | 14 | `8.39.5` | [`org.thoughtcrime.securesms`](https://play.google.com/store/apps/details?id=org.thoughtcrime.securesms) |
 <!-- PATCHES_END -->
 
 ## 🛠️ Build the patch bundle locally

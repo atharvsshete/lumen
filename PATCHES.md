@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.9** (`main`) · **12 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.10** (`main`) · **14 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -12,11 +12,13 @@
 |---|---|
 | **Anti-delete messages** | Keep received chat messages and attachments when someone deletes them for everyone. |
 | **Clean links before sending** | Adds a Clean links action to chat menus. Preview changes and remove known tracking parameters from a draft. |
+| **Confirm before calling** | Ask for confirmation before starting a voice or video call from Lumen settings. |
 | **Deleted message indicator** | Show a deleted label beside the timestamp of messages kept after a remote delete. |
 | **Disable swipe-to-reply** | Turn off the swipe-to-reply gesture from Lumen settings. Reply stays available in the message menu. |
 | **Double-tap to like** | Reacts with your chosen emoji when you double-tap an eligible message. Defaults to 👍.<br><sub>Options: Double-tap emoji</sub> |
 | **Export a chat with media** | Enables Signal's per-chat ZIP export and adds reactions and edited-message labels to the transcript. |
 | **Hide Calls tab** | Hide the Calls tab in the bottom navigation from Lumen settings. Calls are still available from chats. |
+| **Hide Invite to Signal prompts** | Hide the Invite to Signal row in New Message and New Call contact pickers from Lumen settings. |
 | **Hide donation prompts** | Hide donation and gift campaigns in the chat list. |
 | **Hide notification reminders** | Hide Signal's recurring Turn on notifications banner from Lumen settings. |
 | **Hide stories tab** | Hide Stories in the bottom navigation bar. |

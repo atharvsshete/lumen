@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "patches": [
     {
       "name": "Anti-delete messages",
@@ -32,6 +32,33 @@
     {
       "name": "Clean links before sending",
       "description": "Adds a Clean links action to chat menus. Preview changes and remove known tracking parameters from a draft.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thoughtcrime.securesms",
+          "name": "Signal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3A76F0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.39.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Confirm before calling",
+      "description": "Ask for confirmation before starting a voice or video call from Lumen settings.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -177,6 +204,33 @@
     {
       "name": "Hide Calls tab",
       "description": "Hide the Calls tab in the bottom navigation from Lumen settings. Calls are still available from chats.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "org.thoughtcrime.securesms",
+          "name": "Signal",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#3A76F0",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.39.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Hide Invite to Signal prompts",
+      "description": "Hide the Invite to Signal row in New Message and New Call contact pickers from Lumen settings.",
       "default": true,
       "category": null,
       "compatiblePackages": [
