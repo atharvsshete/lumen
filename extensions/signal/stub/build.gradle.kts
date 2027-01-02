@@ -1,3 +1,7 @@
 plugins {
     `java-library`
 }
+
+dependencies {
+    compileOnly(kotlin("stdlib", "2.4.21"))
+}

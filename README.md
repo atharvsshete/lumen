@@ -86,6 +86,10 @@ version=1.0.0
 The Android bundle is written to `patches/build/libs/patches-<version>.mpp`.
 You can import it directly in Morphe Manager under **Sources → + → Local**.
 
+For builds with the new convenience patches, open **Signal → Settings → Lumen**
+to switch them on or off. When Clean links is enabled, open a chat's overflow
+menu and choose **Clean links** to preview the cleaned draft before applying it.
+
 ## 📦 Publish a GitHub release
 
 The **Update Signal patch bundle** workflow checks Signal Android's latest stable
