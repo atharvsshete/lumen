@@ -23,7 +23,9 @@ public final class LumenSettings {
         CLEAN_LINKS("clean_links", "Clean links before sending", hasCleanLinks()),
         DISABLE_SWIPE("disable_swipe_reply", "Disable swipe-to-reply", hasSwipeToggle()),
         HIDE_REMINDERS("hide_notification_reminders", "Hide notification reminders", hasReminderToggle()),
-        HIDE_CALLS("hide_calls_tab", "Hide Calls tab", hasCallsToggle());
+        HIDE_CALLS("hide_calls_tab", "Hide Calls tab", hasCallsToggle()),
+        HIDE_INVITE_PROMPTS("hide_invite_prompts", "Hide Invite to Signal prompts", hasInviteToggle()),
+        CONFIRM_CALL("confirm_before_calling", "Confirm before calling", hasCallConfirmToggle());
 
         final String key;
         final String label;
@@ -46,6 +48,8 @@ public final class LumenSettings {
     static boolean hasSwipeToggle() { return false; }
     static boolean hasReminderToggle() { return false; }
     static boolean hasCallsToggle() { return false; }
+    static boolean hasInviteToggle() { return false; }
+    static boolean hasCallConfirmToggle() { return false; }
 
     public static boolean disableSwipeReply() {
         return Feature.DISABLE_SWIPE.enabled();
@@ -53,6 +57,14 @@ public final class LumenSettings {
 
     public static boolean hideNotificationReminders() {
         return Feature.HIDE_REMINDERS.enabled();
+    }
+
+    public static boolean shouldHideArbitraryRow(String code) {
+        return Feature.HIDE_INVITE_PROMPTS.enabled() && "invite-to-signal".equals(code);
+    }
+
+    public static boolean confirmBeforeCalling() {
+        return Feature.CONFIRM_CALL.enabled();
     }
 
     public static boolean consumeNotificationReminderChange() {

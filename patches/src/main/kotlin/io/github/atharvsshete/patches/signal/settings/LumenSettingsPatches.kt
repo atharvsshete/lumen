@@ -19,6 +19,7 @@ import io.github.atharvsshete.patches.signal.shared.Constants.COMPATIBILITY_SIGN
 private const val SIGNAL = "Lorg/thoughtcrime/securesms"
 private const val EXTENSION = "Lio/github/atharvsshete/extension/signal"
 private const val SETTINGS = "$EXTENSION/LumenSettings;"
+private const val CALL_CONFIRM = "$EXTENSION/CallConfirm;"
 private const val SETTINGS_ROW = "$EXTENSION/LumenSettingsRow;"
 private const val LAZY_LIST = "Landroidx/compose/foundation/lazy/LazyListIntervalContent;"
 private const val COMPOSABLE_LAMBDA = "Landroidx/compose/runtime/internal/ComposableLambdaImpl;"
@@ -27,6 +28,10 @@ private const val CONVERSATION = "$SIGNAL/conversation/v2/ConversationFragment;"
 private const val MENU_CALLBACK = "$SIGNAL/conversation/v2/ConversationFragment\$ConversationOptionsMenuCallback;"
 private const val COMPOSE_TEXT = "$SIGNAL/components/ComposeText;"
 private const val NAVIGATION_MODEL = "$SIGNAL/main/MainNavigationViewModel;"
+private const val COMMUNICATION_ACTIONS = "$SIGNAL/util/CommunicationActions;"
+private const val CALL_CONTEXT = "$SIGNAL/util/CommunicationActions\$CallContext;"
+private const val ALREADY_IN_CALL = "$SIGNAL/util/CommunicationActions\$OnUserAlreadyInAnotherCall;"
+private const val RECIPIENT = "$SIGNAL/recipients/Recipient;"
 
 private object SettingsListFingerprint : Fingerprint(
     definingClass = SETTINGS_LIST_BUILDER,
@@ -202,6 +207,143 @@ val hideCallsTabPatch = patch(
             """
                 invoke-static/range {v$register .. v$register}, $SETTINGS->filterNavigationTabs(Ljava/util/List;)Ljava/util/List;
                 move-result-object v$register
+            """,
+        )
+    }
+}
+
+@Suppress("unused")
+val hideInvitePromptsPatch = patch(
+    name = "Hide Invite to Signal prompts",
+    description = "Hide the Invite to Signal row in New Message and New Call contact pickers from Lumen settings.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_SIGNAL)
+    dependsOn(lumenSettingsPatch)
+
+    execute {
+        mutableClassDefBy(SETTINGS).methods.single { it.name == "hasInviteToggle" }.returnEarly(true)
+        val configBuilder = mutableClassDefBy("$SIGNAL/contacts/paged/ContactSearchConfiguration\$ConfigurationBuilder;")
+        configBuilder.methods.single {
+            it.name == "arbitrary" && it.parameterTypes == listOf("Ljava/lang/String;", "[Ljava/lang/String;")
+        }.addInstructions(
+            0,
+            """
+                invoke-static/range {p1 .. p1}, $SETTINGS->shouldHideArbitraryRow(Ljava/lang/String;)Z
+                move-result t0
+                if-eqz t0, :stock
+                return-void
+                :stock
+            """,
+        )
+    }
+}
+
+@Suppress("unused")
+val confirmBeforeCallingPatch = patch(
+    name = "Confirm before calling",
+    description = "Ask for confirmation before starting a voice or video call from Lumen settings.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_SIGNAL)
+    dependsOn(lumenSettingsPatch)
+
+    execute {
+        mutableClassDefBy(SETTINGS).methods.single { it.name == "hasCallConfirmToggle" }.returnEarly(true)
+        val actions = mutableClassDefBy(COMMUNICATION_ACTIONS)
+
+        val confirmVoice = actions.addSmaliMethod(
+            name = "lumenConfirmVoiceCall",
+            parameters = listOf(CALL_CONTEXT, RECIPIENT, ALREADY_IN_CALL),
+            returnType = "Z",
+            accessFlags = AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
+            registerCount = 8,
+            instructions = """
+                invoke-static {}, $CALL_CONFIRM->shouldConfirmCall()Z
+                move-result v0
+                if-eqz v0, :proceed
+                if-eqz p0, :proceed
+                invoke-interface {p0}, $CALL_CONTEXT->isAvailable()Z
+                move-result v0
+                if-eqz v0, :proceed
+                invoke-interface {p0}, $CALL_CONTEXT->getContext()Landroid/content/Context;
+                move-result-object v0
+                if-eqz v0, :proceed
+                const/4 v1, 0x0
+                if-eqz p1, :no_name
+                invoke-virtual {p1, v0}, $RECIPIENT->getDisplayName(Landroid/content/Context;)Ljava/lang/String;
+                move-result-object v1
+                :no_name
+                move-object v2, p0
+                move-object v3, p1
+                move-object v4, p2
+                invoke-static/range {v0 .. v4}, $CALL_CONFIRM->confirmVoiceCall(Landroid/content/Context;Ljava/lang/String;$CALL_CONTEXT$RECIPIENT$ALREADY_IN_CALL)Z
+                move-result v0
+                return v0
+                :proceed
+                const/4 v0, 0x0
+                return v0
+            """,
+        )
+
+        val confirmVideo = actions.addSmaliMethod(
+            name = "lumenConfirmVideoCall",
+            parameters = listOf(CALL_CONTEXT, RECIPIENT, "Z", ALREADY_IN_CALL),
+            returnType = "Z",
+            accessFlags = AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
+            registerCount = 10,
+            instructions = """
+                invoke-static {}, $CALL_CONFIRM->shouldConfirmCall()Z
+                move-result v0
+                if-eqz v0, :proceed
+                if-eqz p0, :proceed
+                invoke-interface {p0}, $CALL_CONTEXT->isAvailable()Z
+                move-result v0
+                if-eqz v0, :proceed
+                invoke-interface {p0}, $CALL_CONTEXT->getContext()Landroid/content/Context;
+                move-result-object v0
+                if-eqz v0, :proceed
+                const/4 v1, 0x0
+                if-eqz p1, :no_name
+                invoke-virtual {p1, v0}, $RECIPIENT->getDisplayName(Landroid/content/Context;)Ljava/lang/String;
+                move-result-object v1
+                :no_name
+                move-object v2, p0
+                move-object v3, p1
+                move v4, p2
+                move-object v5, p3
+                invoke-static/range {v0 .. v5}, $CALL_CONFIRM->confirmVideoCall(Landroid/content/Context;Ljava/lang/String;$CALL_CONTEXT${RECIPIENT}Z$ALREADY_IN_CALL)Z
+                move-result v0
+                return v0
+                :proceed
+                const/4 v0, 0x0
+                return v0
+            """,
+        )
+
+        actions.methods.single {
+            it.name == "startVoiceCall" && it.parameterTypes == listOf(CALL_CONTEXT, RECIPIENT, ALREADY_IN_CALL)
+        }.addInstructions(
+            0,
+            """
+                invoke-static/range {p0 .. p2}, $confirmVoice
+                move-result t0
+                if-eqz t0, :stock
+                return-void
+                :stock
+            """,
+        )
+
+        actions.methods.single {
+            it.name == "startVideoCall" && it.parameterTypes == listOf(CALL_CONTEXT, RECIPIENT, "Z", ALREADY_IN_CALL)
+        }.addInstructions(
+            0,
+            """
+                invoke-static/range {p0 .. p3}, $confirmVideo
+                move-result t0
+                if-eqz t0, :stock
+                return-void
+                :stock
             """,
         )
     }
