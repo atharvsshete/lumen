@@ -11,3 +11,12 @@
 -keep class !kotlin.**,!kotlinx.**,** {
     *;
 }
+
+# Keep Kotlin function interfaces implemented by extension classes (e.g. Compose lambdas),
+# otherwise R8 strips them from implements clauses and causes ClassCastException at runtime.
+-keep interface kotlin.jvm.functions.Function1 {
+    *;
+}
+-keep interface kotlin.jvm.functions.Function3 {
+    *;
+}
