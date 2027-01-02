@@ -19,3 +19,10 @@ provided that such references:
 - Are accurate, factual, and non-misleading;
 - Do not suggest authorship by the Morphe project; and
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
+
+Yosarso Patches
+---------------
+The Signal anti-delete, deleted message indicator, hide donation prompts, and
+hide Stories tab patches and their supporting Signal stubs are adapted from
+Yosarso Patches, by yosarso, licensed under GPL-3.0.
+Source: https://codeberg.org/yosarso/yosarso-patches/src/commit/1e65d0f2fdd6fce3d981b6ed14d20f48b061acf2
